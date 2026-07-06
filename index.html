@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOYA NEPAL</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a18;
+    --ink-soft: #4a4a46;
+    --ink-muted: #9a9a94;
+    --rule: #d8d6cf;
+    --rule-light: #eeece6;
+    --bg: #faf9f5;
+    --bg-warm: #f2f0e8;
+    --accent: #2a5f4f;
+    --accent-light: #e8f0ed;
+    --accent2: #b85c2a;
+    --white: #ffffff;
+    --radius: 3px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #ffffff;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2.5rem 1rem;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--white);
+    border: 1px solid var(--rule);
+    box-shadow: 0 4px 32px rgba(26,26,24,0.11), 0 1px 6px rgba(42,95,79,0.07);
+  }
+
+  /* Header */
+  .form-header {
+    background: #2E8B57;
+    color: #ffffff;
+    padding: 2rem 2.5rem 1.75rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 2px solid #1f6b41;
+  }
+
+  .form-header-left {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .logo-mark {
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid rgba(255,255,255,0.45);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .logo-mark svg { opacity: 0.85; }
+
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .form-subtitle {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-top: 3px;
+    font-weight: 300;
+    color: #ffffff;
+  }
+
+  .form-id {
+    text-align: right;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    opacity: 0.75;
+    line-height: 1.8;
+  }
+
+  /* Body */
+  .form-body { padding: 2rem 2.5rem; background: #ffffff; font-weight: bold; }
+
+  /* Section */
+  .section { margin-bottom: 2rem; }
+  .section:last-child { margin-bottom: 0; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    background: var(--ink);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  /* Field grid */
+  .field-grid {
+    display: grid;
+    gap: 0.85rem 1.25rem;
+  }
+
+  .cols-2 { grid-template-columns: 1fr 1fr; }
+  .cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field.span-2 { grid-column: span 2; }
+
+  .field label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    color: var(--ink);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    padding: 5px 2px 6px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.18s;
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 0;
+  }
+
+  .field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%239a9a94'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 4px center;
+    padding-right: 20px;
+    cursor: pointer;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-bottom-color: var(--accent);
+    border-bottom-width: 1.5px;
+  }
+
+  .field input::placeholder { color: var(--rule); font-style: italic; }
+
+  /* Prescription table */
+  .rx-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .rx-table th {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    padding: 6px 10px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--rule);
+    background: var(--bg-warm);
+  }
+
+  .rx-table th:first-child { border-radius: 3px 0 0 0; }
+  .rx-table th:last-child { border-radius: 0 3px 0 0; }
+
+  .rx-table td {
+    padding: 2px 6px;
+    border-bottom: 1px solid var(--rule-light);
+    vertical-align: middle;
+  }
+
+  .rx-table tr:last-child td { border-bottom: none; }
+
+  .rx-table td:first-child {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    padding: 10px 10px 10px;
+    white-space: nowrap;
+    background: var(--bg-warm);
+    border-right: 1px solid var(--rule);
+  }
+
+  .rx-table td input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--ink);
+    padding: 8px 4px;
+    text-align: center;
+    outline: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s;
+  }
+
+  .rx-table td input:focus {
+    border-bottom: 1.5px solid var(--accent);
+  }
+
+  .rx-table td input::placeholder { color: var(--rule-light); }
+
+  /* Measurements grid */
+  .meas-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .meas-cell {
+    padding: 0.6rem 0.85rem;
+    border-right: 1px solid var(--rule-light);
+    border-bottom: 1px solid var(--rule-light);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .meas-cell:nth-child(4n) { border-right: none; }
+  .meas-cell:nth-last-child(-n+4) { border-bottom: none; }
+
+  .meas-cell label {
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .meas-cell input {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    color: var(--ink);
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 2px 0;
+    width: 100%;
+    border-bottom: 1px solid var(--rule-light);
+    transition: border-color 0.15s;
+  }
+
+  .meas-cell input:focus { border-bottom-color: var(--accent); }
+  .meas-cell input::placeholder { color: var(--rule); }
+
+  /* Order type */
+  .order-types {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+
+  .order-type-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.15s;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+
+  .order-type-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  .order-type-btn.selected {
+    border-color: #8B4513;
+    background: #fff4ee;
+    color: #8B4513;
+    font-weight: 500;
+  }
+
+  .order-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .order-type-btn.selected .order-dot::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #8B4513;
+  }
+
+  /* Notes */
+  .notes-area textarea {
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    font-size: 13px;
+    color: #cc0000;
+    font-weight: bold;
+    background: transparent;
+    width: 100%;
+    min-height: 70px;
+    resize: vertical;
+    line-height: 1.6;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    transition: border-color 0.15s;
+    border-bottom-width: 1px;
+  }
+
+  .notes-area textarea:focus { border-color: var(--accent); }
+
+  /* Footer */
+  .form-footer {
+    margin-top: 2.5rem;
+    padding: 1.25rem 2.5rem;
+    background: var(--bg-warm);
+    border-top: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-note {
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 0.03em;
+  }
+
+  .btn-group { display: flex; gap: 0.75rem; }
+
+  .btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 9px 20px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    border: 1px solid;
+    transition: all 0.15s;
+  }
+
+  .btn-outline {
+    background: transparent;
+    border-color: var(--rule);
+    color: var(--ink-soft);
+  }
+
+  .btn-outline:hover { border-color: var(--ink-soft); color: var(--ink); }
+
+  .btn-primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
+  }
+
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+
+  /* Combo field custom input reveal */
+  .field select + input[type="text"] {
+    font-size: 13.5px;
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    padding: 5px 2px 6px;
+    background: transparent;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.18s;
+    border-radius: 0;
+  }
+  .field select + input[type="text"]:focus { border-bottom-color: var(--accent); border-bottom-width: 1.5px; }
+  .field select + input[type="text"]::placeholder { color: var(--rule); font-style: italic; }
+
+  /* Coating chips */
+  .coating-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 6px;
+  }
+  .chip {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 20px;
+    padding: 5px 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-light);
+  }
+  .chip.selected {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  @media print {
+    body { padding: 0; background: white; }
+    .page { box-shadow: none; border: none; }
+    .btn-group, .form-footer .btn { display: none; }
+    .form-footer { background: white; }
+
+    /* Force browsers to print background colors & images */
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
+
+    /* Ensure header retains its green background */
+    .form-header {
+      background: #2E8B57 !important;
+      color: #ffffff !important;
+      border-bottom: 2px solid #1f6b41 !important;
+    }
+
+    .form-subtitle { color: #ffffff !important; }
+
+    /* Keep warm background on table cells and footer */
+    .rx-table th,
+    .rx-table td:first-child,
+    .meas-grid { background: var(--bg-warm) !important; }
+  }
+
+  @media (max-width: 640px) {
+    .form-header { padding: 1.5rem; flex-direction: column; align-items: flex-start; }
+    .form-body { padding: 1.5rem; }
+    .cols-2, .cols-3, .cols-4 { grid-template-columns: 1fr 1fr; }
+    .order-types { grid-template-columns: 1fr; }
+    .meas-grid { grid-template-columns: repeat(2, 1fr); }
+    .meas-cell:nth-child(2n) { border-right: none; }
+    .meas-cell:nth-child(4n) { border-right: 1px solid var(--rule-light); }
+    .field.span-2 { grid-column: span 1; }
+    .form-footer { flex-direction: column; align-items: flex-start; padding: 1.25rem 1.5rem; }
+  }
+
+  /* ── Password Lock Screen ── */
+  #lock-screen {
+    position: fixed;
+    inset: 0;
+    background: #ffffff;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .lock-card {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    box-shadow: 0 2px 24px rgba(26,26,24,0.10);
+    border-top: 4px solid var(--ink);
+    border-radius: 6px;
+    padding: 2.75rem 2.5rem 2.5rem;
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+  }
+
+  .lock-icon {
+    width: 56px;
+    height: 56px;
+    background: #cc0000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+  }
+
+  .lock-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.35rem;
+    letter-spacing: -0.01em;
+  }
+
+  .lock-subtitle {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 2rem;
+  }
+
+  .lock-input-wrap {
+    position: relative;
+    margin-bottom: 1.25rem;
+    text-align: left;
+  }
+
+  .lock-input-wrap label {
+    display: block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+
+  #lock-password, #lock-username {
+    width: 100%;
+    font-family: 'DM Mono', monospace;
+    font-size: 16px;
+    letter-spacing: 0.15em;
+    color: var(--ink);
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px solid var(--rule);
+    padding: 8px 4px;
+    outline: none;
+    transition: border-color 0.18s;
+    border-radius: 0;
+  }
+
+  #lock-password { padding-right: 36px; }
+
+  #lock-password:focus, #lock-username:focus { border-bottom-color: var(--accent); }
+  #lock-password::placeholder, #lock-username::placeholder { color: var(--rule); font-style: italic; letter-spacing: 0.05em; }
+
+  .lock-toggle {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(30%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lock-toggle:hover { color: var(--ink); }
+
+  .lock-error {
+    font-size: 12px;
+    color: var(--accent2);
+    margin-top: -0.75rem;
+    margin-bottom: 1rem;
+    text-align: left;
+    min-height: 18px;
+    font-weight: 500;
+    display: none;
+  }
+
+  .lock-btn {
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 11px 20px;
+    background: #cc0000;
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .lock-btn:hover { background: #aa0000; }
+  .lock-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .lock-attempts {
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-top: 1.25rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  #lock-screen.unlock-anim {
+    animation: lockFadeOut 0.4s ease forwards;
+  }
+
+  @keyframes lockFadeOut {
+    0%   { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.03); pointer-events: none; }
+  }
+
+  @media print {
+    #lock-screen { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Password Lock Screen ── -->
+<div id="lock-screen">
+  <div class="lock-card">
+    <div class="lock-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+    </div>
+    <div class="lock-title">HOYA NEPAL</div>
+    <div class="lock-subtitle">Sign in to continue</div>
+
+    <div class="lock-input-wrap">
+      <label for="lock-username">Username</label>
+      <input
+        type="text"
+        id="lock-username"
+        placeholder="Enter username"
+        autocomplete="username"
+        onkeydown="if(event.key==='Enter') document.getElementById('lock-password').focus()"
+      />
+    </div>
+
+    <div class="lock-input-wrap">
+      <label for="lock-password">Password</label>
+      <input
+        type="password"
+        id="lock-password"
+        placeholder="Enter password"
+        autocomplete="current-password"
+        onkeydown="if(event.key==='Enter') attemptUnlock()"
+      />
+      <button class="lock-toggle" onclick="toggleLockVisibility()" title="Show/hide password" tabindex="-1">
+        <svg id="eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="lock-error" id="lock-error">Incorrect password. Please try again.</div>
+
+    <button class="lock-btn" id="lock-btn" onclick="attemptUnlock()">Unlock</button>
+    <div class="lock-attempts" id="lock-attempts"></div>
+  </div>
+</div>
+
+<div class="page">
+
+  <div class="form-header">
+    <div class="form-header-left">
+      <div class="logo-mark">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="7" cy="11" r="5.5" stroke="white" stroke-width="1.5"/>
+          <circle cx="15" cy="11" r="5.5" stroke="white" stroke-width="1.5"/>
+          <line x1="12.5" y1="11" x2="9.5" y2="11" stroke="white" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="form-title">Optical Order Form</div>
+        <div class="form-subtitle">Prescription &amp; Frame Specification</div>
+      </div>
+    </div>
+    <div class="form-id">
+      <div style="opacity:0.7;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;font-family:'DM Sans',sans-serif;margin-bottom:2px;">App developed by</div>
+      <div style="opacity:1;font-size:13px;letter-spacing:0.04em;font-family:'Playfair Display',serif;font-weight:600;">Sangam Bhusal</div>
+      <div id="today-date" style="margin-top:4px;"></div>
+    </div>
+  </div>
+
+  <div class="form-body">
+
+    <!-- Section 1: Order Info -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">1</span>
+        <span class="section-title">Order Information</span>
+      </div>
+      <div class="field-grid cols-2" style="gap:0.85rem 1.5rem">
+        <div class="field">
+          <label>Patient Name</label>
+          <input type="text" placeholder="Full name" />
+        </div>
+        <div class="field">
+          <label>Order Placed By</label>
+          <input type="text" placeholder="Staff name" />
+        </div>
+        <div class="field">
+          <label>Optical Name</label>
+          <input type="text" placeholder="Practice / store name" />
+        </div>
+        <div class="field">
+          <label>Order Date</label>
+          <input type="date" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Prescription -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">2</span>
+        <span class="section-title">Prescription Details</span>
+      </div>
+      <table class="rx-table">
+        <thead>
+          <tr>
+            <th>Eye</th>
+            <th>SPH</th>
+            <th>CYL</th>
+            <th>AXIS</th>
+            <th>Visual Acuity</th>
+            <th>ADD</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Right Eye (RE)</td>
+            <td><input type="text" placeholder="0.00" /></td>
+            <td><input type="text" placeholder="0.00" /></td>
+            <td><input type="text" placeholder="0°" /></td>
+            <td><input type="text" placeholder="6/6" /></td>
+            <td><input type="text" placeholder="+0.00" /></td>
+          </tr>
+          <tr>
+            <td>Left Eye (LE)</td>
+            <td><input type="text" placeholder="0.00" /></td>
+            <td><input type="text" placeholder="0.00" /></td>
+            <td><input type="text" placeholder="0°" /></td>
+            <td><input type="text" placeholder="6/6" /></td>
+            <td><input type="text" placeholder="+0.00" /></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Section 3: Lens Details -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">3</span>
+        <span class="section-title">Lens Details</span>
+      </div>
+      <div class="field-grid cols-2" style="gap:0.85rem 1.5rem">
+
+        <div class="field">
+          <label>Lens Type</label>
+          <select>
+            <option value="">Select type…</option>
+            <option>Single Vision</option>
+            <option>Bifocal</option>
+            <option>Progressive</option>
+            <option>Reading</option>
+            <option>Occupational</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Lens Name</label>
+          <select id="lens-name-select" onchange="handleCombo('lens-name-select','lens-name-custom',['Amplitude HD','Amplitude Classic','Amplitude Plus','Stellify Comfy','Stellify Comfy Solio','Hilux','Nulux','Stellify Dgt','Hilux Sensity Original','Summit Plus','Dynamic Summit','Dynamic Premium','Dynamic Marvel','Id Lifestyle Balansis','Enroute Driving Lenses','ID Lifestyle 4','ID Myself Profile','Polarized','HOYA Polarized','Miyosmart'])">
+            <option value="">Select lens name…</option>
+            <option>Amplitude HD</option>
+            <option>Amplitude Classic</option>
+            <option>Amplitude Plus</option>
+            <option>Stellify Comfy</option>
+            <option>Stellify Comfy Solio</option>
+            <option>Hilux</option>
+            <option>Nulux</option>
+            <option>Stellify Dgt</option>
+            <option>Hilux Sensity Original</option>
+            <option>Summit Plus</option>
+            <option>Dynamic Summit</option>
+            <option>Dynamic Premium</option>
+            <option>Dynamic Marvel</option>
+            <option>Id Lifestyle Balansis</option>
+            <option>Enroute Driving Lenses</option>
+            <option>ID Lifestyle 4</option>
+            <option>ID Myself Profile</option>
+            <option>Polarized</option>
+            <option>HOYA Polarized</option>
+            <option>Miyosmart</option>
+            <option value="__other__">Other (type below)</option>
+          </select>
+          <input type="text" id="lens-name-custom" placeholder="Type custom lens name…" style="margin-top:6px;display:none" />
+        </div>
+
+        <div class="field">
+          <label>Coating</label>
+          <select id="coating-select" onchange="handleCombo('coating-select','coating-custom',['Hard Coat','Hi-Vision View Protect','Hi-Vision LongLife','Blue Control','Hi-Vision Meiryo','DIMS'])">
+            <option value="">Select coating…</option>
+            <option>Hard Coat</option>
+            <option>Hi-Vision View Protect</option>
+            <option>Hi-Vision LongLife</option>
+            <option>Blue Control</option>
+            <option>Hi-Vision Meiryo</option>
+            <option>DIMS</option>
+            <option value="__other__">Other (type below)</option>
+          </select>
+          <input type="text" id="coating-custom" placeholder="Type custom coating…" style="margin-top:6px;display:none" />
+        </div>
+
+        <div class="field">
+          <label>Lens Index</label>
+          <select>
+            <option value="">Select index…</option>
+            <option>1.50</option>
+            <option>1.53</option>
+            <option>1.55</option>
+            <option>1.59</option>
+            <option>1.60</option>
+            <option>1.67</option>
+            <option>1.74</option>
+          </select>
+        </div>
+
+        <div class="field span-2">
+          <label>Sensity Color</label>
+          <select id="sensity-color-select">
+            <option value="">Select Sensity color…</option>
+            <option>Sensity Dark</option>
+            <option>Sensity Shine</option>
+            <option>Sensity 2</option>
+            <option>Sensity Fast</option>
+            <option>Sensity Grey</option>
+            <option>Sensity Brown</option>
+            <option>Sensity Black</option>
+            <option>Emrald Green</option>
+            <option>Grey-Green</option>
+            <option>Bronze Brown</option>
+            <option>Sensity A</option>
+            <option>Full Control</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Section 4: Frame Details -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">4</span>
+        <span class="section-title">Frame Details</span>
+      </div>
+
+      <div class="field-grid cols-2" style="margin-bottom:1rem">
+
+        <!-- Frame Type: select + custom text -->
+        <div class="field">
+          <label>Frame Type</label>
+          <select id="frame-type-select" onchange="handleCombo('frame-type-select','frame-type-custom',['Full Rim','Half Rim','Rimless','Semi-Rimless'])">
+            <option value="">Select type…</option>
+            <option>Full Rim</option>
+            <option>Half Rim</option>
+            <option>Rimless</option>
+            <option>Semi-Rimless</option>
+            <option value="__other__">Other (type below)</option>
+          </select>
+          <input type="text" id="frame-type-custom" placeholder="Type custom frame type…" style="margin-top:6px;display:none" />
+        </div>
+
+        <!-- Frame Material: select + custom -->
+        <div class="field">
+          <label>Frame Material</label>
+          <select id="frame-material-select" onchange="handleCombo('frame-material-select','frame-material-custom',['Metal','Acetate','Titanium','TR-90 / Nylon','Wood','Mixed'])">
+            <option value="">Select material…</option>
+            <option>Metal</option>
+            <option>Acetate</option>
+            <option>Titanium</option>
+            <option>TR-90 / Nylon</option>
+            <option>Wood</option>
+            <option>Mixed</option>
+            <option value="__other__">Other (type below)</option>
+          </select>
+          <input type="text" id="frame-material-custom" placeholder="Type custom material…" style="margin-top:6px;display:none" />
+        </div>
+
+        <!-- Frame Brand/Model: free text -->
+        <div class="field">
+          <label>Frame Brand / Model</label>
+          <input type="text" placeholder="e.g. Ray-Ban RB2140" />
+        </div>
+
+        <!-- Frame Color: select + custom -->
+        <div class="field">
+          <label>Frame Color</label>
+          <select id="frame-color-select" onchange="handleCombo('frame-color-select','frame-color-custom',['Black','Tortoise','Gold','Silver','Rose Gold','Gunmetal','Brown','Blue','Transparent'])">
+            <option value="">Select color…</option>
+            <option>Black</option>
+            <option>Tortoise</option>
+            <option>Gold</option>
+            <option>Silver</option>
+            <option>Rose Gold</option>
+            <option>Gunmetal</option>
+            <option>Brown</option>
+            <option>Blue</option>
+            <option>Transparent</option>
+            <option value="__other__">Other (type below)</option>
+          </select>
+          <input type="text" id="frame-color-custom" placeholder="Describe color…" style="margin-top:6px;display:none" />
+        </div>
+
+        <!-- Frame Shape: select + custom -->
+        <div class="field">
+          <label>Frame Shape</label>
+          <select id="frame-shape-select" onchange="handleCombo('frame-shape-select','frame-shape-custom',['Round','Oval','Rectangle','Square','Cat-Eye','Aviator','Browline','Geometric'])">
+            <option value="">Select shape…</option>
+            <option>Round</option>
+            <option>Oval</option>
+            <option>Rectangle</option>
+            <option>Square</option>
+            <option>Cat-Eye</option>
+            <option>Aviator</option>
+            <option>Browline</option>
+            <option>Geometric</option>
+            <option value="__other__">Other (type below)</option>
+          </select>
+          <input type="text" id="frame-shape-custom" placeholder="Describe shape…" style="margin-top:6px;display:none" />
+        </div>
+
+        <!-- Frame Source: select + custom -->
+        <div class="field">
+          <label>Frame Source</label>
+          <select id="frame-source-select" onchange="handleCombo('frame-source-select','frame-source-custom',['Patient Supplied','In-Store Stock','Lab Supplied','Online'])">
+            <option value="">Select source…</option>
+            <option>Patient Supplied</option>
+            <option>In-Store Stock</option>
+            <option>Lab Supplied</option>
+            <option>Online</option>
+            <option value="__other__">Other (type below)</option>
+          </select>
+          <input type="text" id="frame-source-custom" placeholder="Describe source…" style="margin-top:6px;display:none" />
+        </div>
+
+      </div>
+
+      <!-- Frame Photo Upload -->
+      <div style="margin-top:1.25rem;">
+        <label style="display:block;font-size:10px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink);margin-bottom:0.6rem;">Frame Photo</label>
+        <div id="frame-photo-drop" onclick="document.getElementById('frame-photo-input').click()" style="border:2px dashed var(--rule);border-radius:4px;padding:1.25rem;text-align:center;cursor:pointer;transition:border-color 0.15s;background:#fafafa;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#9a9a94" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 0.5rem;display:block;">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+          </svg>
+          <div style="font-size:12px;color:var(--ink-muted);font-weight:600;">Click to upload frame photo</div>
+          <div style="font-size:11px;color:var(--ink-muted);margin-top:3px;">JPG, PNG — visible in print & PDF</div>
+        </div>
+        <input type="file" id="frame-photo-input" accept="image/*" style="display:none" onchange="previewFramePhoto(event)" />
+        <div id="frame-photo-preview" style="display:none;margin-top:0.85rem;text-align:center;">
+          <img id="frame-photo-img" src="" alt="Frame Photo" style="max-width:100%;max-height:220px;border-radius:4px;border:1px solid var(--rule);object-fit:contain;" />
+          <div style="margin-top:0.5rem;">
+            <button onclick="removeFramePhoto()" style="font-size:11px;color:var(--accent2);background:none;border:none;cursor:pointer;font-weight:600;letter-spacing:0.04em;">✕ Remove photo</button>
+          </div>
+        </div>
+      </div>
+
+    <!-- Section 5: Measurements -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">5</span>
+        <span class="section-title">Frame Measurements (mm)</span>
+      </div>
+      <div class="meas-grid">
+        <div class="meas-cell"><label>A Size</label><input type="text" placeholder="—" /></div>
+        <div class="meas-cell"><label>B Size</label><input type="text" placeholder="—" /></div>
+        <div class="meas-cell"><label>Bridge (DBL)</label><input type="text" placeholder="—" /></div>
+        <div class="meas-cell"><label>Total Height</label><input type="text" placeholder="—" /></div>
+        <div class="meas-cell"><label>RFH</label><input type="text" placeholder="—" /></div>
+        <div class="meas-cell"><label>LFH</label><input type="text" placeholder="—" /></div>
+        <div class="meas-cell"><label>RE PD</label><input type="text" placeholder="—" /></div>
+        <div class="meas-cell"><label>LE PD</label><input type="text" placeholder="—" /></div>
+        <div class="meas-cell"><label>Corridor</label><input type="text" placeholder="—" /></div>
+        <div class="meas-cell"><label>Seg Height</label><input type="text" placeholder="—" /></div>
+        <div class="meas-cell"><label>Pantoscopic Tilt</label><input type="text" placeholder="—" /></div>
+        <div class="meas-cell"><label>Vertex Distance</label><input type="text" placeholder="—" /></div>
+      </div>
+    </div>
+
+    <!-- Section 6: Order Type -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">6</span>
+        <span class="section-title">Order Type</span>
+      </div>
+      <div style="border: 1px solid var(--rule); border-radius: 4px; background: #ffffff; padding: 1rem 1rem;">
+        <div class="order-types" id="order-types">
+          <button class="order-type-btn" onclick="selectOrder(this)"><span class="order-dot"></span>New Order</button>
+          <button class="order-type-btn" onclick="selectOrder(this)"><span class="order-dot"></span>Remake</button>
+          <button class="order-type-btn" onclick="selectOrder(this)"><span class="order-dot"></span>Repair</button>
+          <button class="order-type-btn" onclick="selectOrder(this)"><span class="order-dot"></span>Warranty</button>
+          <button class="order-type-btn" onclick="selectOrder(this)"><span class="order-dot"></span>Adjustment</button>
+          <button class="order-type-btn" onclick="selectOrder(this)"><span class="order-dot"></span>Urgent / Rush</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 7: Notes -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">7</span>
+        <span class="section-title">Notes / Special Instructions</span>
+      </div>
+      <div class="notes-area">
+        <textarea placeholder=""></textarea>
+      </div>
+    </div>
+
+  </div><!-- /form-body -->
+
+  <div class="form-footer">
+    <div class="footer-note">All measurements in millimetres unless stated. Verify prescription before submission.</div>
+    <div class="btn-group">
+      <button class="btn btn-outline" onclick="window.print()">Print</button>
+      <button class="btn btn-primary" onclick="submitForm()">Submit Order</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Frame photo preview
+  function previewFramePhoto(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      document.getElementById('frame-photo-img').src = e.target.result;
+      document.getElementById('frame-photo-preview').style.display = 'block';
+      document.getElementById('frame-photo-drop').style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function removeFramePhoto() {
+    document.getElementById('frame-photo-img').src = '';
+    document.getElementById('frame-photo-preview').style.display = 'none';
+    document.getElementById('frame-photo-drop').style.display = 'block';
+    document.getElementById('frame-photo-input').value = '';
+  }
+
+  // Hover effect on drop zone
+  document.addEventListener('DOMContentLoaded', function() {
+    const drop = document.getElementById('frame-photo-drop');
+    if (drop) {
+      drop.addEventListener('mouseenter', () => drop.style.borderColor = '#2a5f4f');
+      drop.addEventListener('mouseleave', () => drop.style.borderColor = 'var(--rule)');
+    }
+  });
+</script>
+
+<script>
+  // Generate form number
+  const num = 'OPT-' + Math.floor(100000 + Math.random() * 900000);
+  document.getElementById('form-num').textContent = num;
+
+  // Today's date
+  const d = new Date();
+  document.getElementById('today-date').textContent = d.toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'});
+
+  // Default order date
+  const dateInput = document.querySelector('input[type="date"]');
+  if (dateInput) dateInput.value = d.toISOString().split('T')[0];
+
+  function handleCombo(selectId, customId, presets) {
+    const sel = document.getElementById(selectId);
+    const inp = document.getElementById(customId);
+    if (sel.value === '__other__') {
+      inp.style.display = 'block';
+      inp.focus();
+    } else {
+      inp.style.display = 'none';
+      inp.value = '';
+    }
+  }
+
+  function selectOrder(btn) {
+    document.querySelectorAll('.order-type-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  // ── Formspree endpoint ──────────────────────────────────────────────────────
+  // Replace YOUR_FORMSPREE_ID below with your actual Formspree form ID
+  // e.g. if your endpoint is https://formspree.io/f/abcd1234 → use 'abcd1234'
+  const FORMSPREE_ID = 'YOUR_FORMSPREE_ID';
+
+  // ── Collect all form data into a structured object ───────────────────────
+  function collectFormData() {
+    // Section 1 – Order Info
+    const allTextInputs = document.querySelectorAll('.field-grid input[type="text"], .field-grid input[type="date"]');
+    const labels = document.querySelectorAll('.field-grid .field label');
+    const orderInfo = {};
+    document.querySelectorAll('.field-grid .field').forEach(field => {
+      const lbl = field.querySelector('label');
+      const inp = field.querySelector('input, select, textarea');
+      if (lbl && inp) orderInfo[lbl.textContent.trim()] = inp.value || '—';
+    });
+
+    // Section 2 – Prescription
+    const rxRows = document.querySelectorAll('.rx-table tbody tr');
+    const rx = {};
+    rxRows.forEach(row => {
+      const eye = row.querySelector('td:first-child').textContent.trim();
+      const cells = row.querySelectorAll('td input');
+      const headers = ['SPH','CYL','AXIS','Visual Acuity','ADD'];
+      const eyeData = {};
+      cells.forEach((c, i) => eyeData[headers[i]] = c.value || '—');
+      rx[eye] = eyeData;
+    });
+
+    // Section 3 – Lens Details (selects)
+    const lensType   = document.querySelector('#\\33  .field select') ? document.querySelectorAll('.section')[2].querySelector('select').value || '—' : '—';
+    const lensName   = (document.getElementById('lens-name-select').value === '__other__'
+                        ? document.getElementById('lens-name-custom').value
+                        : document.getElementById('lens-name-select').value) || '—';
+    const coating    = (document.getElementById('coating-select').value === '__other__'
+                        ? document.getElementById('coating-custom').value
+                        : document.getElementById('coating-select').value) || '—';
+    const lensSection = document.querySelectorAll('.section')[2];
+    const lensIndex  = lensSection ? (lensSection.querySelectorAll('select')[3] ? lensSection.querySelectorAll('select')[3].value : '—') : '—';
+    const sensityColor = document.getElementById('sensity-color-select') ? document.getElementById('sensity-color-select').value || '—' : '—';
+
+    // Section 4 – Frame Details
+    function combo(selId, custId) {
+      const s = document.getElementById(selId);
+      if (!s) return '—';
+      return s.value === '__other__' ? (document.getElementById(custId).value || '—') : (s.value || '—');
+    }
+    const frameBrandInput = document.querySelector('input[placeholder="e.g. Ray-Ban RB2140"]');
+
+    // Section 5 – Measurements
+    const measCells = document.querySelectorAll('.meas-cell');
+    const meas = {};
+    measCells.forEach(cell => {
+      const lbl = cell.querySelector('label');
+      const inp = cell.querySelector('input');
+      if (lbl && inp) meas[lbl.textContent.trim()] = inp.value || '—';
+    });
+
+    // Section 6 – Order Type
+    const selectedOrder = document.querySelector('.order-type-btn.selected');
+
+    // Section 7 – Notes
+    const notes = document.querySelector('.notes-area textarea').value || '—';
+
+    return {
+      formNumber: num,
+      orderDate: d.toLocaleDateString('en-GB'),
+      orderInfo,
+      prescription: rx,
+      lens: { type: lensType, name: lensName, coating, index: lensIndex, sensityColor },
+      frame: {
+        type:     combo('frame-type-select','frame-type-custom'),
+        material: combo('frame-material-select','frame-material-custom'),
+        brand:    frameBrandInput ? frameBrandInput.value || '—' : '—',
+        color:    combo('frame-color-select','frame-color-custom'),
+        shape:    combo('frame-shape-select','frame-shape-custom'),
+        source:   combo('frame-source-select','frame-source-custom'),
+      },
+      measurements: meas,
+      orderType: selectedOrder ? selectedOrder.textContent.trim() : '—',
+      notes
+    };
+  }
+
+  // ── Format data as a readable email body ────────────────────────────────
+  function formatEmailBody(data) {
+    const rx = data.prescription;
+    const rxLines = Object.entries(rx).map(([eye, vals]) =>
+      `  ${eye}: SPH ${vals.SPH} | CYL ${vals.CYL} | AXIS ${vals.AXIS} | VA ${vals['Visual Acuity']} | ADD ${vals.ADD}`
+    ).join('\n');
+
+    const meas = Object.entries(data.measurements).map(([k,v]) => `  ${k}: ${v}`).join('\n');
+
+    return `
+HOYA OPTICAL ORDER — ${data.formNumber}
+Date: ${data.orderDate}
+Submitted by: ${currentUser ? currentUser.name + ' (' + currentUser.username + ')' : 'Unknown'}
+════════════════════════════════════════
+
+ORDER INFORMATION
+─────────────────
+${Object.entries(data.orderInfo).map(([k,v])=>`  ${k}: ${v}`).join('\n')}
+
+PRESCRIPTION
+─────────────
+${rxLines}
+
+LENS DETAILS
+─────────────
+  Type:         ${data.lens.type}
+  Name:         ${data.lens.name}
+  Coating:      ${data.lens.coating}
+  Index:        ${data.lens.index}
+  Sensity Color:${data.lens.sensityColor}
+
+FRAME DETAILS
+──────────────
+  Type:     ${data.frame.type}
+  Material: ${data.frame.material}
+  Brand:    ${data.frame.brand}
+  Color:    ${data.frame.color}
+  Shape:    ${data.frame.shape}
+  Source:   ${data.frame.source}
+
+FRAME MEASUREMENTS
+───────────────────
+${meas}
+
+ORDER TYPE: ${data.orderType}
+
+NOTES / SPECIAL INSTRUCTIONS
+──────────────────────────────
+${data.notes}
+    `.trim();
+  }
+
+  // ── Success overlay ──────────────────────────────────────────────────────
+  function showSuccess(formNum) {
+    const overlay = document.createElement('div');
+    overlay.id = 'success-overlay';
+    overlay.innerHTML = `
+      <div class="success-box">
+        <div class="success-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="success-title">Order Submitted!</div>
+        <div class="success-msg">A confirmation has been sent to<br><strong>sangam@santonza.com</strong></div>
+        <div class="success-ref">Form Reference: <strong>${formNum}</strong></div>
+        <button class="success-btn" onclick="document.getElementById('success-overlay').remove()">Close</button>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+  }
+
+  // ── Error overlay ────────────────────────────────────────────────────────
+  function showError(msg) {
+    const overlay = document.createElement('div');
+    overlay.id = 'success-overlay';
+    overlay.innerHTML = `
+      <div class="success-box" style="border-top:4px solid #b85c2a">
+        <div class="success-icon" style="background:#b85c2a">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </div>
+        <div class="success-title">Submission Failed</div>
+        <div class="success-msg">${msg}</div>
+        <button class="success-btn" onclick="document.getElementById('success-overlay').remove()">Try Again</button>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+  }
+
+  // ── Main submit function ─────────────────────────────────────────────────
+  async function submitForm() {
+    // Basic validation
+    const patientInput = document.querySelector('input[placeholder="Full name"]');
+    const dateInput2 = document.querySelector('input[type="date"]');
+    if (!patientInput || !patientInput.value.trim()) {
+      alert('Please fill in the patient name before submitting.');
+      patientInput && patientInput.focus();
+      return;
+    }
+
+    // Check Formspree ID configured
+    if (FORMSPREE_ID === 'YOUR_FORMSPREE_ID') {
+      alert('⚠️ Formspree not configured yet.\n\nPlease replace YOUR_FORMSPREE_ID in the code with your actual Formspree form ID.\n\nGet one free at formspree.io');
+      return;
+    }
+
+    // Show loading state on button
+    const btn = document.querySelector('.btn-primary');
+    const originalText = btn.textContent;
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+
+    const data = collectFormData();
+    const body = formatEmailBody(data);
+
+    try {
+      const response = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: `HOYA Optical Order — ${data.formNumber} — ${data.orderInfo['Patient Name'] || 'Patient'}`,
+          _replyto: 'sangam@santonza.com',
+          form_number: data.formNumber,
+          order_date: data.orderDate,
+          submitted_by: currentUser ? `${currentUser.name} (${currentUser.username})` : 'Unknown',
+          order_details: body
+        })
+      });
+
+      if (response.ok) {
+        showSuccess(data.formNumber);
+      } else {
+        const err = await response.json();
+        showError(err.error || 'Something went wrong. Please try again.');
+      }
+    } catch (e) {
+      showError('Network error. Please check your connection and try again.');
+    } finally {
+      btn.textContent = originalText;
+      btn.disabled = false;
+    }
+  }
+</script>
+
+<!-- ── Password Lock Script ── -->
+<script>
+  // ╔══════════════════════════════════════════════════════════╗
+  // ║  ADD / REMOVE / EDIT USER ACCOUNTS HERE                   ║
+  // ║  "name" is just a friendly label shown after login and    ║
+  // ║  recorded on submitted orders — it doesn't need to match    ║
+  // ║  anything else.                                             ║
+  // ╚══════════════════════════════════════════════════════════╝
+  const USERS = [
+    { username: 'sangam',  password: 'hoya2025',   name: 'Sangam Bhusal' },
+    { username: 'staff1',  password: 'ChangeMe1!', name: 'Staff Member 1' },
+    { username: 'staff2',  password: 'ChangeMe2!', name: 'Staff Member 2' },
+    // { username: 'newuser', password: 'somePassword', name: 'Full Name' },
+  ];
+
+  const MAX_ATTEMPTS = 5;
+  const LOCKOUT_MS   = 30 * 1000; // 30 seconds
+
+  let failedAttempts = 0;
+  let lockedUntil    = 0;
+  let currentUser    = null; // set on successful login
+
+  // Auto-focus username field on load
+  window.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('lock-username').focus();
+  });
+
+  function attemptUnlock() {
+    const now = Date.now();
+    const errEl = document.getElementById('lock-error');
+    const attEl = document.getElementById('lock-attempts');
+    const btn   = document.getElementById('lock-btn');
+    const userInput = document.getElementById('lock-username');
+    const input = document.getElementById('lock-password');
+
+    // Lockout check
+    if (now < lockedUntil) {
+      const secs = Math.ceil((lockedUntil - now) / 1000);
+      errEl.textContent = `Too many attempts. Try again in ${secs}s.`;
+      errEl.style.display = 'block';
+      return;
+    }
+
+    const enteredUser = userInput.value.trim();
+    const enteredPass = input.value;
+
+    const match = USERS.find(u =>
+      u.username.toLowerCase() === enteredUser.toLowerCase() && u.password === enteredPass
+    );
+
+    if (match) {
+      // Correct — animate out
+      currentUser = match;
+      errEl.style.display = 'none';
+      attEl.textContent = '';
+      btn.disabled = true;
+      const ls = document.getElementById('lock-screen');
+      ls.classList.add('unlock-anim');
+      setTimeout(() => ls.remove(), 420);
+    } else {
+      // Wrong password
+      failedAttempts++;
+      input.value = '';
+      input.focus();
+
+      if (failedAttempts >= MAX_ATTEMPTS) {
+        lockedUntil = Date.now() + LOCKOUT_MS;
+        failedAttempts = 0;
+        errEl.textContent = `Too many attempts. Locked for 30 seconds.`;
+        errEl.style.display = 'block';
+        attEl.textContent = '';
+        // Auto-update countdown
+        const interval = setInterval(() => {
+          const remaining = Math.ceil((lockedUntil - Date.now()) / 1000);
+          if (remaining <= 0) {
+            clearInterval(interval);
+            errEl.style.display = 'none';
+          } else {
+            errEl.textContent = `Too many attempts. Locked for ${remaining}s.`;
+          }
+        }, 1000);
+      } else {
+        const left = MAX_ATTEMPTS - failedAttempts;
+        errEl.textContent = 'Incorrect password. Please try again.';
+        errEl.style.display = 'block';
+        attEl.textContent = `${left} attempt${left !== 1 ? 's' : ''} remaining`;
+      }
+
+      // Shake animation
+      const card = document.querySelector('.lock-card');
+      card.style.animation = 'lockShake 0.35s ease';
+      card.addEventListener('animationend', () => card.style.animation = '', { once: true });
+    }
+  }
+
+  function toggleLockVisibility() {
+    const input = document.getElementById('lock-password');
+    const icon  = document.getElementById('eye-icon');
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.innerHTML = `
+        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+        <line x1="1" y1="1" x2="23" y2="23"/>`;
+    } else {
+      input.type = 'password';
+      icon.innerHTML = `
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+        <circle cx="12" cy="12" r="3"/>`;
+    }
+  }
+</script>
+
+<style>
+  @keyframes lockShake {
+    0%,100% { transform: translateX(0); }
+    20%      { transform: translateX(-8px); }
+    40%      { transform: translateX(8px); }
+    60%      { transform: translateX(-6px); }
+    80%      { transform: translateX(6px); }
+  }
+</style>
+
+<!-- Success / Error overlay styles -->
+<style>
+  #success-overlay {
+    position: fixed; inset: 0;
+    background: rgba(26,26,24,0.55);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 9999;
+    backdrop-filter: blur(3px);
+    animation: fadeIn 0.2s ease;
+  }
+  @keyframes fadeIn { from { opacity:0 } to { opacity:1 } }
+  .success-box {
+    background: white;
+    border-radius: 10px;
+    padding: 2.5rem 2rem;
+    max-width: 380px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 8px 40px rgba(26,26,24,0.18);
+    border-top: 4px solid var(--accent);
+    animation: slideUp 0.25s ease;
+  }
+  @keyframes slideUp { from { transform:translateY(20px); opacity:0 } to { transform:translateY(0); opacity:1 } }
+  .success-icon {
+    width: 64px; height: 64px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.25rem;
+  }
+  .success-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 600;
+    color: var(--ink); margin-bottom: 0.6rem;
+  }
+  .success-msg {
+    font-size: 14px; color: var(--ink-soft);
+    line-height: 1.6; margin-bottom: 0.75rem;
+  }
+  .success-ref {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px; color: var(--ink-muted);
+    background: var(--bg-warm);
+    padding: 6px 14px; border-radius: 4px;
+    display: inline-block; margin-bottom: 1.5rem;
+  }
+  .success-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    padding: 10px 28px;
+    background: var(--ink); color: white;
+    border: none; border-radius: 4px;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .success-btn:hover { background: var(--accent); }
+</style>
+</body>
+</html>
